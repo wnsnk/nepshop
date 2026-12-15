@@ -17,9 +17,9 @@ if (mysqli_num_rows($query) > 0) {
         $products[] = $row;
     }
     $product = $products[0];
-    $name = $product['product_name'];
-    $description = $product['product_description'];
-    $imgUrl = $product['img_url'];
+    $name = htmlspecialchars($product['product_name']);
+    $description = htmlspecialchars($product['product_description']);
+    $imgUrl = htmlspecialchars($product['img_url']);
     $sizes = $product['size_amount'];
     $sizes = json_decode($sizes, true);
 
