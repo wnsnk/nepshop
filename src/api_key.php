@@ -39,7 +39,7 @@ function createApiKey(mixed $connection, string $permissions, string $userID)
     if (mysqli_num_rows($query) < 1) {
         return ['succes' => false, 'reason' => 'user_id does not exist.'];
     }
-
+    // TODO HASH API KEY
     $generatedKey = getRandomString(20);
     // check if key does not already exist in db
     $keyOk = false;
