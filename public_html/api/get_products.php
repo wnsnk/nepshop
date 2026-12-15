@@ -9,7 +9,6 @@ $input = json_decode(file_get_contents('php://input'), true);
 
 
 $sql = "SELECT * FROM products";
-error_log($sql);
 $result = mysqli_query($connection, $sql);
 if (mysqli_num_rows($result) > 0) {
     $products = [];
