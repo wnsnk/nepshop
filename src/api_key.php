@@ -88,7 +88,7 @@ function getPermissionsForApiKey(mixed $connection, string $apiKey)
 
     if (mysqli_num_rows($query) > 0) {
         $row = mysqli_fetch_assoc($query);
-        return json_decode($row['permissions']);
+        return ['succes' => true, 'permissions' => json_decode($row['permissions'])];
     } else {
         return ['succes' => false, 'reason' => 'APIKEY NOT VALID'];
     }
