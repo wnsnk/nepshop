@@ -13,11 +13,11 @@ if ($method == 'POST') {
     $password = password_hash($input['password'], PASSWORD_DEFAULT);
 
     $sql = "SELECT * FROM users WHERE email_address='$email'";
-    error_log($sql);
     $query = mysqli_query($connection, $sql);
     if (mysqli_num_rows($query) > 0) {
         $row = mysqli_fetch_assoc($query);
         if (password_verify($input['password'], $row['password_'])) {
+            session_regenerate_id(true);
             $_SESSION['logged_in'] = true;
             $_SESSION['user_id'] = $row['user_id_'];
             if ($row['is_admin']) {
