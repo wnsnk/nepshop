@@ -63,9 +63,7 @@ export default class FormValidator {
         } else if (password.length > maxCharacters) {
             return [false, 'Password is too long'];
         }
-        console.log(lowerCaseLetters);
         for (const character of splitPassword) {
-            console.log(character);
             if (upperCaseLetters.includes(character)) {
                 hasUpperCase = true;
             } else if (lowerCaseLetters.includes(character)) {
@@ -78,17 +76,6 @@ export default class FormValidator {
                 hasIllegalCharacter = true;
             }
         }
-        // returns undefined????
-        console.log(
-            'uppercase:',
-            hasUpperCase,
-            'lowercase',
-            hasLowerCase,
-            'numbers',
-            hasNumber,
-            'specialchars',
-            hasSpecialCharacter,
-        );
         if (!hasUpperCase) {
             return [false, 'Password needs atleast 1 uppercase letter [A-Z].'];
         } else if (!hasLowerCase) {

@@ -22,7 +22,6 @@ if ($method === 'POST') {
         array_push($cartEncoded, $item);
     }
     $cartEncoded = json_encode($cartEncoded);
-    error_log($cartEncoded);
     $totalAmount = $input['totalAmount'];
     // TODO CHECK IF TOTAL AMOUNT IS CORRECT IN PHP?
     $calcTotal = 0;
@@ -31,7 +30,6 @@ if ($method === 'POST') {
 
     $sql = "INSERT INTO orders(customer_id, items, total_amount, shipping_costs, payment_method) 
     VALUES ($user_id, '$cartEncoded', $totalAmount, $shippingCosts, '$paymentMethod')";
-    error_log($sql);
     mysqli_query($connection, $sql);
     $orderId = mysqli_insert_id($connection);
 
@@ -63,7 +61,6 @@ if ($method === 'POST') {
                     $newSizeAmountJSON = json_encode($sizeAmount);
                     $sqlQuery = "UPDATE `products` SET `size_amount` = '$newSizeAmountJSON' WHERE `products`.`id` = $productId";
                     mysqli_query($connection, $sqlQuery);
-                    error_log($sqlQuery);
                 } else {
                     $sql = "UPDATE `orders` SET `status` = 'ERROR $productId at size $size has not enough in stock' WHERE `orders`.`order_id` = $orderId";
                     mysqli_query($connection, $sql);
