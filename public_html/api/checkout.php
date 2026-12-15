@@ -13,7 +13,7 @@ if ($method === 'POST') {
         return;
     }
 
-    $user_id = $input['customerId'];
+    $userId = $input['customerId'];
 
     $cart = $input['cart'];
     $cartEncoded = [];
@@ -29,8 +29,11 @@ if ($method === 'POST') {
     $paymentMethod = $input['paymentMethod'];
 
     $sql = "INSERT INTO orders(customer_id, items, total_amount, shipping_costs, payment_method) 
-    VALUES ($user_id, '$cartEncoded', $totalAmount, $shippingCosts, '$paymentMethod')";
-    mysqli_query($connection, $sql);
+    VALUES (?, ? , ? , ? , ? )";
+    $stmt = mysqli_prepare($connection, $sql);
+    mysqli_stmt_bind_param($stmt, 'isdds', $userId, $cartEncoded, $totalAmount, $shippingCosts, $paymentMethod);
+    $query = mysqli_stmt_execute($stmt);
+
     $orderId = mysqli_insert_id($connection);
 
     foreach ($cart as $item) {
@@ -40,12 +43,15 @@ if ($method === 'POST') {
         $amount = $item['amount'];
 
         // UPDATE PRODUCTS TABLE
-        $sql = "SELECT * FROM products WHERE id = $productId";
-        $result = mysqli_query($connection, $sql);
+        $sql = "SELECT * FROM products WHERE id = ?";
+        $stmt = mysqli_prepare($connection, $sql);
+        mysqli_stmt_bind_param($stmt, 'i', $productId);
+        mysqli_stmt_execute($stmt);
+        $query = mysqli_stmt_get_result($stmt);
         // CHECK IF ID EXISTS
-        if (mysqli_num_rows($result) > 0) {
+        if (mysqli_num_rows($query) > 0) {
             $products = [];
-            while ($row = mysqli_fetch_assoc($result)) {
+            while ($row = mysqli_fetch_assoc($query)) {
                 $products[] = $row;
             }
             $product = $products[0];
@@ -59,32 +65,45 @@ if ($method === 'POST') {
                 if ($amount <= $sizeAmount[$size]) {
                     $sizeAmount[$size] -= $amount;
                     $newSizeAmountJSON = json_encode($sizeAmount);
-                    $sqlQuery = "UPDATE `products` SET `size_amount` = '$newSizeAmountJSON' WHERE `products`.`id` = $productId";
-                    mysqli_query($connection, $sqlQuery);
+                    $sql = "UPDATE `products` SET `size_amount` = ? WHERE `id` = ?";
+                    $stmt = mysqli_prepare($connection, $sql);
+                    mysqli_stmt_bind_param($stmt, "si", $newSizeAmountJSON, $productId);
+                    mysqli_stmt_execute($stmt);
                 } else {
-                    $sql = "UPDATE `orders` SET `status` = 'ERROR $productId at size $size has not enough in stock' WHERE `orders`.`order_id` = $orderId";
-                    mysqli_query($connection, $sql);
-                    echo json_encode(['succes' => false, 'reason' => "$productId at size $size has not enough in stock"]);
+                    $status = "ERROR $productId at size $size has not enough in stock";
+                    updateOrders($connection, $status, $productId, false);
                     return;
                 }
             } else {
-                $sql = "UPDATE `orders` SET `status` = 'ERROR $productId size $size does not exist' WHERE `orders`.`order_id` = $orderId";
-                mysqli_query($connection, $sql);
-                echo json_encode(['succes' => false, 'reason' => 'Size does not exist']);
+                $status = "ERROR $productId size $size does not exist";
+                updateOrders($connection, $status, $productId, false);
                 return;
             }
         }
     }
 
     if ((float)$totalAmount === (float)$calcTotal) {
-        $sql = "UPDATE `orders` SET `status` = 'SUCCES' WHERE `orders`.`order_id` = $orderId";
-        mysqli_query($connection, $sql);
-        echo json_encode(['succes' => true]);
+        $status = 'SUCCES';
+        updateOrders($connection, $status, $productId, true);
     } else {
-        $sql = "UPDATE `orders` SET `status` = 'ERROR TOTAL AMOUNT DOES NOT MATCH DB' WHERE `orders`.`order_id` = $orderId";
-        mysqli_query($connection, $sql);
-        echo json_encode(['succes' => false, 'reason' => 'Total amount does not match database prices.']);
+        $status = "ERROR TOTAL AMOUNT DOES NOT MATCH DB";
+        updateOrders($connection, $status, $productId, false);
     }
 
     mysqli_close($connection);
+}
+
+function updateOrders(mixed $connection, string $status, int $productId, bool $succes)
+{
+    $sql = "UPDATE `orders` 
+                    SET `status` = ? 
+                    WHERE `orders`.`order_id` = ?";
+    $stmt = mysqli_prepare($connection, $sql);
+    mysqli_stmt_bind_param($stmt, "si", $status, $productId);
+    mysqli_stmt_execute($stmt);
+    if (!$succes) {
+        echo json_encode(['succes' => false, 'reason' => "$status"]);
+    } else {
+        echo json_encode(['succes' => true]);
+    }
 }

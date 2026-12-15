@@ -10,8 +10,12 @@ $input = json_decode(file_get_contents('php://input'), true);
 if ($method == 'POST') {
     $id = $input['user_id'];
 
-    $sql = "SELECT * FROM users WHERE user_id_=$id";
-    $query = mysqli_query($connection, $sql);
+    $sql = "SELECT * FROM users WHERE user_id_= ?";
+    $stmt = mysqli_prepare($connection, $sql);
+    mysqli_stmt_bind_param($stmt, 'i', $id);
+    mysqli_stmt_execute($stmt);
+    $query = mysqli_stmt_get_result($stmt);
+
     if (mysqli_num_rows($query) > 0) {
         $row = mysqli_fetch_assoc($query);
         echo json_encode([
