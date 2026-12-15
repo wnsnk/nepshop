@@ -3,6 +3,8 @@
 session_start();
 
 $_SESSION['logged_in'] = false;
+$_SESSION['is_admin'] = false;
+$_SESSION['user_id'] = false;
 
 ?>
 <!DOCTYPE html>
