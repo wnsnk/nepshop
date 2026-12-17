@@ -55,7 +55,7 @@
 - Editing orders ❌
 
 ### API
-- API SAFETY (Only admins can update db) ❌
+- API SAFETY ✔️
 - Get full address ✔️
 - add products ✔️
 - Delete products ✔️
