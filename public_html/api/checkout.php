@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-$connection = include('../../src/database.php');
+$connection = include(__DIR__ . '/../../src/database.php');
 header('Content-Type: application/json');
 
 $method = $_SERVER['REQUEST_METHOD'];

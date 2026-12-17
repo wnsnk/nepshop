@@ -7,12 +7,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Veel gestelde vragen</title>
-    <?php include('../src/templates/bootstrap.html') ?>
+    <?php include(__DIR__ . '/../src/templates/bootstrap.html') ?>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 
 <body data-bs-theme="dark">
-    <?php include('../src/templates/header.php') ?>
+    <?php include(__DIR__ . '/../src/templates/header.php') ?>
     <div class="container">
         <h1>Veel gestelde vragen!</h1>
         <br>
@@ -122,7 +122,7 @@
             </div>
         </div>
     </div>
-    <?php include('../src/templates/footer.html') ?>
+    <?php include(__DIR__ . '/../src/templates/footer.html') ?>
 </body>
 
 </html>

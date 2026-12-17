@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-$connection = include('../src/database.php');
+$connection = include(__DIR__ . '/../src/database.php');
 // header('Content-Type: application/json');
 
 $productId = $_GET['product'];
@@ -36,11 +36,11 @@ if (mysqli_num_rows($query) > 0) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $name ?></title>
-    <?php include('../src/templates/bootstrap.html') ?>
+    <?php include(__DIR__ . '/../src/templates/bootstrap.html') ?>
 </head>
 
 <body data-bs-theme="dark">
-    <?php include('../src/templates/header.php') ?>
+    <?php include(__DIR__ . '/../src/templates/header.php') ?>
     <div class="container">
         <div id="warnings">
 
@@ -114,7 +114,7 @@ if (mysqli_num_rows($query) > 0) {
         </div>
 
     </div>
-    <?php include('../src/templates/footer.html') ?>
+    <?php include(__DIR__ . '/../src/templates/footer.html') ?>
 
     <script type="module" src="javascript/product.js"></script>
 </body>

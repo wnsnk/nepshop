@@ -1,5 +1,5 @@
 <?php
-$connection = include('database.php');
+$connection = include(__DIR__ . '/database.php');
 function getRandomString(int $length)
 {
     return bin2hex(random_bytes($length / 2));

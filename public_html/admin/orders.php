@@ -17,11 +17,11 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && isset($_SESSION['
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Productbeheer</title>
-    <?php include('../../src/templates/bootstrap.html') ?>
+    <?php include(__DIR__ . '/../../src/templates/bootstrap.html') ?>
 </head>
 
 <body data-bs-theme="dark">
-    <?php include('../../src/templates/header.php') ?>
+    <?php include(__DIR__ . '/../../src/templates/header.php') ?>
     <div class="container">
         <h1>Productbeheer</h1>
         <br>
@@ -44,7 +44,7 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && isset($_SESSION['
         </table>
     </div>
 
-    <?php include('../../src/templates/footer.html') ?>
+    <?php include(__DIR__ . '/../../src/templates/footer.html') ?>
 </body>
 <script type="module" src="javascript/orders.js"></script>
 

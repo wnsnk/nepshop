@@ -15,11 +15,11 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && isset($_SESSION['
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add products</title>
-    <?php include('../../src/templates/bootstrap.html') ?>
+    <?php include(__DIR__ . '/../../src/templates/bootstrap.html') ?>
 </head>
 
 <body data-bs-theme="dark">
-    <?php include('../../src/templates/header.php') ?>
+    <?php include(__DIR__ . '/../../src/templates/header.php') ?>
     <div class="container">
         <h1>Nieuw product toevoegen</h1>
         <br>
@@ -50,7 +50,7 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && isset($_SESSION['
     </div>
 
 
-    <?php include('../../src/templates/footer.html') ?>
+    <?php include(__DIR__ . '/../../src/templates/footer.html') ?>
 </body>
 
 </html>
@@ -58,4 +58,4 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && isset($_SESSION['
 
 <?php
 
-include('api/add_product.php');
+include(__DIR__ . '/../api/add_product.php');
