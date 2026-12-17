@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-$connection = include('../../src/database.php');
+$connection = include(__DIR__ . '/../../src/database.php');
 header('Content-Type: application/json');
 
 $method = $_SERVER['REQUEST_METHOD'];
@@ -12,12 +12,16 @@ if ($method == 'POST') {
     $email = $input['email'];
     $password = password_hash($input['password'], PASSWORD_DEFAULT);
 
-    $sql = "SELECT * FROM users WHERE email_address='$email'";
-    error_log($sql);
-    $query = mysqli_query($connection, $sql);
+    $sql = "SELECT * FROM users WHERE email_address= ?";
+    $stmt = mysqli_prepare($connection, $sql);
+    mysqli_stmt_bind_param($stmt, 's', $email);
+    mysqli_stmt_execute($stmt);
+    $query = mysqli_stmt_get_result($stmt);
+
     if (mysqli_num_rows($query) > 0) {
         $row = mysqli_fetch_assoc($query);
         if (password_verify($input['password'], $row['password_'])) {
+            session_regenerate_id(true);
             $_SESSION['logged_in'] = true;
             $_SESSION['user_id'] = $row['user_id_'];
             if ($row['is_admin']) {

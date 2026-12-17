@@ -12,11 +12,11 @@ if (!$_SESSION['logged_in']) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Afrekenen</title>
-    <?php include('../src/templates/bootstrap.html') ?>
+    <?php include(__DIR__ . '/../src/templates/bootstrap.html') ?>
 </head>
 
 <body data-bs-theme="dark">
-    <?php include('../src/templates/header.php') ?>
+    <?php include(__DIR__ . '/../src/templates/header.php') ?>
 
     <div class="container">
         <div class="warnings"></div>
@@ -105,7 +105,7 @@ if (!$_SESSION['logged_in']) {
             </div>
         </div>
     </div>
-    <?php include('../src/templates/footer.html') ?>
+    <?php include(__DIR__ . '/../src/templates/footer.html') ?>
 
     <script type="module" src="javascript/checkout.js"></script>
 </body>

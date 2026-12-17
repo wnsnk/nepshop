@@ -6,12 +6,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registreer account</title>
-    <?php include('../src/templates/bootstrap.html') ?>
+    <?php include(__DIR__ . '/../src/templates/bootstrap.html') ?>
 </head>
 
 <body data-bs-theme="dark">
 
-    <?php include('../src/templates/header.php') ?>
+    <?php include(__DIR__ . '/../src/templates/header.php') ?>
 
     <div class="container" id="warnings"></div>
 
@@ -60,7 +60,7 @@
             </div>
         </div>
     </div>
-    <?php include('../src/templates/footer.html') ?>
+    <?php include(__DIR__ . '/../src/templates/footer.html') ?>
 
     <script type="module" src="javascript/register.js"></script>
 </body>

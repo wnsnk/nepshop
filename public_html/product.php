@@ -1,21 +1,25 @@
 <?php
 
 session_start();
-$connection = include('../src/database.php');
+$connection = include(__DIR__ . '/../src/database.php');
 // header('Content-Type: application/json');
 
 $productId = $_GET['product'];
-$sql = "SELECT * FROM products WHERE id = '$productId'";
-$result = mysqli_query($connection, $sql);
-if (mysqli_num_rows($result) > 0) {
+$sql = "SELECT * FROM products WHERE id = ?";
+$stmt = mysqli_prepare($connection, $sql);
+mysqli_stmt_bind_param($stmt, 'i', $productId);
+mysqli_stmt_execute($stmt);
+$query = mysqli_stmt_get_result($stmt);
+
+if (mysqli_num_rows($query) > 0) {
     $products = [];
-    while ($row = mysqli_fetch_assoc($result)) {
+    while ($row = mysqli_fetch_assoc($query)) {
         $products[] = $row;
     }
     $product = $products[0];
-    $name = $product['product_name'];
-    $description = $product['product_description'];
-    $imgUrl = $product['img_url'];
+    $name = htmlspecialchars($product['product_name']);
+    $description = htmlspecialchars($product['product_description']);
+    $imgUrl = htmlspecialchars($product['img_url']);
     $sizes = $product['size_amount'];
     $sizes = json_decode($sizes, true);
 
@@ -32,11 +36,11 @@ if (mysqli_num_rows($result) > 0) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $name ?></title>
-    <?php include('../src/templates/bootstrap.html') ?>
+    <?php include(__DIR__ . '/../src/templates/bootstrap.html') ?>
 </head>
 
 <body data-bs-theme="dark">
-    <?php include('../src/templates/header.php') ?>
+    <?php include(__DIR__ . '/../src/templates/header.php') ?>
     <div class="container">
         <div id="warnings">
 
@@ -110,7 +114,7 @@ if (mysqli_num_rows($result) > 0) {
         </div>
 
     </div>
-    <?php include('../src/templates/footer.html') ?>
+    <?php include(__DIR__ . '/../src/templates/footer.html') ?>
 
     <script type="module" src="javascript/product.js"></script>
 </body>

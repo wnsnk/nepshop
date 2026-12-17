@@ -1,6 +1,6 @@
 <?php
 
-$connection = include('../../src/database.php');
+$connection = include(__DIR__ . '/../../src/database.php');
 header('Content-Type: application/json');
 
 $method = $_SERVER['REQUEST_METHOD'];
@@ -15,11 +15,12 @@ if ($method == 'POST') {
     $streetName = $input['street_name'];
     $city = $input['city'];
 
-
     $sql = "INSERT INTO users(email_address, password_, postcode, house_number, street_name, city, is_admin) 
-    VALUES ('$email', '$password', '$postcode', '$houseNumber', '$streetName', '$city', 0)";
+    VALUES (?, ? , ? , ? , ? , ? , 0 )";
+    $stmt = mysqli_prepare($connection, $sql);
+    mysqli_stmt_bind_param($stmt, 'ssssss', $email, $password, $postcode, $houseNumber, $streetName, $city);
+    $query = mysqli_stmt_execute($stmt);
 
-    $query = mysqli_query($connection, $sql);
     if ($query) {
         echo json_encode(['succes' => true]);
     } else {
