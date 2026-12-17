@@ -3,6 +3,7 @@
 use function PHPSTORM_META\type;
 
 include __DIR__ . "/../../src/is_logged_in.php";
+
 if (basename(__FILE__) == basename($_SERVER["SCRIPT_FILENAME"])) {
     $connection = include(__DIR__ . '/../src/database.php');
 } else {

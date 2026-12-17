@@ -2,11 +2,13 @@
 
 session_start();
 $connection = include(__DIR__ . '/../../src/database.php');
+include __DIR__ . "/../../src/is_logged_in.php";
 header('Content-Type: application/json');
 
-$method = $_SERVER['REQUEST_METHOD'];
-$input = json_decode(file_get_contents('php://input'), true);
-
+if (!isAdmin($connection, $_SESSION['user_id'])) {
+    http_response_code(403);
+    exit('403 Forbidden');
+}
 
 $sql = "SELECT * FROM orders";
 $result = mysqli_query($connection, $sql);
