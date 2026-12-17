@@ -1,9 +1,12 @@
 <?php
 
 session_start();
-if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && isset($_SESSION['is_admin']) && $_SESSION['is_admin']) {;
-} else {
-    header('Location: /');
+$connection = include __DIR__ . '/../../src/database.php';
+include __DIR__ . '/../../src/is_logged_in.php';
+
+if (!isAdmin($connection, $_SESSION['user_id'])) {
+    http_response_code(403);
+    exit('403 Forbidden');
 } ?>
 
 <!DOCTYPE html>

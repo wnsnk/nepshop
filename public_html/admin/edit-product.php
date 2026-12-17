@@ -1,9 +1,13 @@
 <?php
 
 session_start();
-$connection = include('../../src/database.php');
-// header('Content-Type: application/json');
+$connection = include __DIR__ . '/../../src/database.php';
+include __DIR__ . '/../../src/is_logged_in.php';
 
+if (!isAdmin($connection, $_SESSION['user_id'])) {
+    http_response_code(403);
+    exit('403 Forbidden');
+}
 $productId = $_GET['product'];
 $sql = "SELECT * FROM products WHERE id = '$productId'";
 $result = mysqli_query($connection, $sql);

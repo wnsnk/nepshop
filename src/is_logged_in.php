@@ -1,0 +1,22 @@
+<?php
+session_start();
+
+function isAdmin(mixed $connection, int $userID)
+{
+    if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && isset($_SESSION['is_admin']) && $_SESSION['is_admin']) {
+        $sql = "SELECT * FROM users WHERE user_id_ = ?";
+        $stmt = mysqli_prepare($connection, $sql);
+        mysqli_stmt_bind_param($stmt, 'i', $userID);
+        mysqli_stmt_execute($stmt);
+        $query = mysqli_stmt_get_result($stmt);
+        if (mysqli_num_rows($query) > 0) {
+            $row = mysqli_fetch_assoc($query);
+            if ($row['is_admin'] === 1) {
+                return true;
+            }
+        } else {
+            return false;
+        }
+        return false;
+    }
+}
