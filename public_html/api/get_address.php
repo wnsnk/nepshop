@@ -14,7 +14,6 @@ $options = ['http' => ['header' => "Authorization: Bearer $api_key"]];
 $context = stream_context_create($options);
 
 $streetName = file_get_contents("https://postcode.tech/api/v1/postcode?postcode=$postcode&number=$houseNumber", false, $context);
-error_log($streetName);
 $streetName = json_decode($streetName);
 
 if ($streetName) {
