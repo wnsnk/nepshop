@@ -11,12 +11,7 @@ getUserInfo(userId);
 
 async function getUserInfo(userId) {
     try {
-        const response = await fetch('/api/get_user.php', {
-            method: 'POST',
-            body: JSON.stringify({
-                user_id: userId,
-            }),
-        });
+        const response = await fetch('/api/get_user.php', {});
         if (!response.ok) {
             throw new Error(`Response status: ${response.status}`);
         }
