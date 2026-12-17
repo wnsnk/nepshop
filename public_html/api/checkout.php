@@ -98,7 +98,7 @@ function updateOrders(mixed $connection, string $status, int $productId, bool $s
 {
     $sql = "UPDATE `orders` 
                     SET `status` = ? 
-                    WHERE `orders`.`order_id` = ?";
+                    WHERE `orders`.`id` = ?";
     $stmt = mysqli_prepare($connection, $sql);
     mysqli_stmt_bind_param($stmt, "si", $status, $productId);
     mysqli_stmt_execute($stmt);

@@ -23,7 +23,7 @@ if ($method == 'POST') {
         if (password_verify($input['password'], $row['password_'])) {
             session_regenerate_id(true);
             $_SESSION['logged_in'] = true;
-            $_SESSION['user_id'] = $row['user_id_'];
+            $_SESSION['user_id'] = $row['id'];
             if ($row['is_admin']) {
                 $_SESSION['is_admin'] = true;
             }

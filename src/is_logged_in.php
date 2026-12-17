@@ -4,7 +4,7 @@ session_start();
 function isLoggedIn(mixed $connection, int $userID)
 {
     if (isset($_SESSION['logged_in']) && $_SESSION['logged_in']) {
-        $sql = "SELECT * FROM users WHERE user_id_ = ?";
+        $sql = "SELECT * FROM users WHERE id = ?";
         $stmt = mysqli_prepare($connection, $sql);
         mysqli_stmt_bind_param($stmt, 'i', $userID);
         mysqli_stmt_execute($stmt);
@@ -20,7 +20,7 @@ function isLoggedIn(mixed $connection, int $userID)
 function isAdmin(mixed $connection, int $userID)
 {
     if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && isset($_SESSION['is_admin']) && $_SESSION['is_admin']) {
-        $sql = "SELECT * FROM users WHERE user_id_ = ?";
+        $sql = "SELECT * FROM users WHERE id = ?";
         $stmt = mysqli_prepare($connection, $sql);
         mysqli_stmt_bind_param($stmt, 'i', $userID);
         mysqli_stmt_execute($stmt);

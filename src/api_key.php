@@ -31,7 +31,7 @@ function permissionsToJSON(
 function createApiKey(mixed $connection, string $permissions, string $userID)
 {
     // CHECK IF USER ID EXISTS
-    $sql = "SELECT * FROM users where user_id_ = ?";
+    $sql = "SELECT * FROM users where id = ?";
     $stmt = mysqli_prepare($connection, $sql);
     mysqli_stmt_bind_param($stmt, 'i', $userID);
     mysqli_stmt_execute($stmt);
