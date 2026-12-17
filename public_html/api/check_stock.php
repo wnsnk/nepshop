@@ -17,7 +17,6 @@ foreach ($cart as $item) {
     $productId = $item['id'];
     $size = $item['size'];
     $amount = $item['amount'];
-    error_log("$productId, $size, $amount");
 
     $sql = "SELECT * FROM products WHERE id = ?";
     $stmt = mysqli_prepare($connection, $sql);

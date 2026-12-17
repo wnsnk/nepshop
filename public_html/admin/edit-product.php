@@ -6,7 +6,6 @@ $connection = include('../../src/database.php');
 
 $productId = $_GET['product'];
 $sql = "SELECT * FROM products WHERE id = '$productId'";
-error_log($sql);
 $result = mysqli_query($connection, $sql);
 if (mysqli_num_rows($result) > 0) {
     $products = [];
@@ -19,7 +18,7 @@ if (mysqli_num_rows($result) > 0) {
     $imgUrl = $product['img_url'];
     $sizes = $product['size_amount'];
     // $sizes = json_decode($sizes, true);
-    error_log($sizes);
+
 
     $price = $product['product_price'];
 } else {
