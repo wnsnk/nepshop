@@ -1,7 +1,7 @@
 <?php
 header('Content-Type: application/json');
 
-$env = parse_ini_file('../../.env');
+$env = parse_ini_file(__DIR__ . '/../../.env');
 $api_key = $env['POSTCODE_APIKEY'];
 
 
