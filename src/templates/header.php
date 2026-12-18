@@ -11,13 +11,14 @@
     <div class="col-md-3 mb-2 mb-md-0"> <a href="/" class="d-inline-flex link-body-emphasis text-decoration-none zen-maru-gothic-regular">
             <h1>nepshop</h1>
         </a> </div>
-    <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
-        <li><a href="/" class="nav-link px-2 link-secondary">Home</a></li>
-        <li><a href="/products.php" class="nav-link px-2">Producten</a></li>
-        <li><a href="/FAQs.php" class="nav-link px-2">FAQs</a></li>
-        <li><a href="/about.php" class="nav-link px-2">Over ons</a></li>
-
-    </ul>
+    <nav>
+        <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
+            <li><a href="/" class="nav-link px-2 link-secondary">Home</a></li>
+            <li><a href="/products.php" class="nav-link px-2">Producten</a></li>
+            <li><a href="/FAQs.php" class="nav-link px-2">FAQs</a></li>
+            <li><a href="/about.php" class="nav-link px-2">Over ons</a></li>
+        </ul>
+    </nav>
 
     <div class="col-md-auto  text-end">
         <?php
