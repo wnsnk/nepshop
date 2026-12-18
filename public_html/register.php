@@ -19,7 +19,7 @@
         <div class="form-sign-in w-50 m-auto">
             <form data-np-autofill-form-type="login" data-np-watching="1">
                 <input type="hidden" name="csrf" value="<?php echo $_SESSION['token']; ?>">
-                <h1 class=>Creëer een account!</h1>
+                <h1>Creëer een account!</h1>
                 <div class="form-floating">
                     <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" data-np-checked="1" data-np-autofill-field-type="username">
                     <label for="floatingInput">Email adres</label>
