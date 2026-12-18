@@ -14,7 +14,6 @@ function createCSRFToken()
         return $token;
     }
 }
-error_log(createCSRFToken());
 
 function permissionsToJSON(
     bool $ordersREAD,
