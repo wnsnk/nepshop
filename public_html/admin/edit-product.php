@@ -1,8 +1,8 @@
 <?php
 
-include __DIR__ . '/../../src/start_session.php';
-$connection = include __DIR__ . '/../../src/database.php';
-include __DIR__ . '/../../src/is_logged_in.php';
+require_once __DIR__ . '/../../src/start_session.php';
+$connection = require __DIR__ . '/../../src/database.php';
+require_once __DIR__ . '/../../src/is_logged_in.php';
 
 if (!isAdmin($connection, $_SESSION['user_id'])) {
     http_response_code(403);
@@ -37,11 +37,11 @@ if (mysqli_num_rows($result) > 0) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $name ?></title>
-    <?php include(__DIR__ . '/../../src/templates/bootstrap.html') ?>
+    <?php include_once __DIR__ . '/../../src/templates/bootstrap.html'; ?>
 </head>
 
 <body data-bs-theme="dark">
-    <?php include(__DIR__ . '/../../src/templates/header.php') ?>
+    <?php include_once __DIR__ . '/../../src/templates/header.php'; ?>
     <div class="container">
         <div id="warnings">
 
@@ -76,7 +76,7 @@ if (mysqli_num_rows($result) > 0) {
         </form>
 
     </div>
-    <?php include(__DIR__ . '/../../src/templates/footer.html') ?>
+    <?php include_once __DIR__ . '/../../src/templates/footer.html'; ?>
 </body>
 
 </html>

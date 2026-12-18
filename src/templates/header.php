@@ -1,4 +1,4 @@
-<?php include_once __DIR__ . '/../start_session.php'; ?>
+<?php require_once __DIR__ . '/../start_session.php'; ?>
 
 <head>
     <link rel="preconnect" href="https://fonts.googleapis.com">

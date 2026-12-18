@@ -1,5 +1,5 @@
 <?php
-include_once __DIR__ . '/start_session.php';
+require_once __DIR__ . '/start_session.php';
 
 function isLoggedIn(mixed $connection, int $userID)
 {

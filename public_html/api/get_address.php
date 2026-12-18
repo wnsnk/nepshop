@@ -1,6 +1,8 @@
 <?php
 
-include __DIR__ . '/../../src/start_session.php';
+
+require_once __DIR__ . '/../../src/start_session.php';
+
 header('Content-Type: application/json');
 
 $env = parse_ini_file(__DIR__ . '/../../.env');

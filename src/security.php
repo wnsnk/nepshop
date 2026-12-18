@@ -1,5 +1,5 @@
 <?php
-$connection = include(__DIR__ . '/database.php');
+$connection = require __DIR__ . '/database.php';
 
 function getRandomString(int $length)
 {

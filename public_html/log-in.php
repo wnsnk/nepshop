@@ -1,4 +1,4 @@
-<?php include __DIR__ . '/../src/start_session.php' ?>
+<?php require_once __DIR__ . '/../src/start_session.php' ?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -7,12 +7,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Log in</title>
-    <?php include(__DIR__ . '/../src/templates/bootstrap.html') ?>
+    <?php include_once __DIR__ . '/../src/templates/bootstrap.html'; ?>
 </head>
 
 <body data-bs-theme="dark">
 
-    <?php include(__DIR__ . '/../src/templates/header.php') ?>
+    <?php include_once __DIR__ . '/../src/templates/header.php'; ?>
 
     <div id="warnings"></div>
 
@@ -35,7 +35,7 @@
             </form>
         </div>
     </div>
-    <?php include(__DIR__ . '/../src/templates/footer.html') ?>
+    <?php include_once __DIR__ . '/../src/templates/footer.html'; ?>
     <script type="module" src="javascript/log_in.js"></script>
 </body>
 

@@ -1,8 +1,6 @@
 <?php
 
-include __DIR__ . '/../src/start_session.php';
-$connection = include(__DIR__ . '/../src/database.php');
-// header('Content-Type: application/json');
+$connection = require(__DIR__ . '/../src/database.php');
 
 $productId = $_GET['product'];
 $sql = "SELECT * FROM products WHERE id = ?";
