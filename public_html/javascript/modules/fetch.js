@@ -1,7 +1,7 @@
 export async function createUser(
     emailAddress,
     passWord,
-    postCode,
+    postalCode,
     houseNumber,
     streetName,
     City,
@@ -13,7 +13,7 @@ export async function createUser(
             body: JSON.stringify({
                 email: emailAddress,
                 password: passWord,
-                postcode: postCode,
+                postalCode: postalCode,
                 house_number: houseNumber,
                 street_name: streetName,
                 city: City,

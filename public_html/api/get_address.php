@@ -11,13 +11,13 @@ $api_key = $env['POSTCODE_APIKEY'];
 
 $headers = getallheaders();
 
-$postcode = $headers['postcode'];
+$postalCode = $headers['postalCode'];
 $houseNumber = $headers['houseNumber'];
 
 $options = ['http' => ['header' => "Authorization: Bearer $api_key"]];
 $context = stream_context_create($options);
 
-$streetName = file_get_contents("https://postcode.tech/api/v1/postcode?postcode=$postcode&number=$houseNumber", false, $context);
+$streetName = file_get_contents("https://postcode.tech/api/v1/postcode?postcode=$postalCode&number=$houseNumber", false, $context);
 $streetName = json_decode($streetName);
 
 if ($streetName) {

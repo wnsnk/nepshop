@@ -20,7 +20,7 @@ if ($method == 'POST') {
         exit(400);
     }
     $password = password_hash($input['password'], PASSWORD_DEFAULT);
-    $postcode = $input['postcode'];
+    $postalCode = $input['postalCode'];
     $houseNumber = $input['house_number'];
     $streetName = $input['street_name'];
     $city = $input['city'];
@@ -28,7 +28,7 @@ if ($method == 'POST') {
     $sql = "INSERT INTO users(email_address, password_, postcode, house_number, street_name, city, is_admin) 
     VALUES (?, ? , ? , ? , ? , ? , 0 )";
     $stmt = mysqli_prepare($connection, $sql);
-    mysqli_stmt_bind_param($stmt, 'ssssss', $email, $password, $postcode, $houseNumber, $streetName, $city);
+    mysqli_stmt_bind_param($stmt, 'ssssss', $email, $password, $postalCode, $houseNumber, $streetName, $city);
     $query = mysqli_stmt_execute($stmt);
 
     if ($query) {

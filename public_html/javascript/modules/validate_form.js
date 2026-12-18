@@ -96,17 +96,17 @@ export default class FormValidator {
     /**
      * Checks if postcode is in 1234XX format
      *
-     * @param {string} postCode
+     * @param {string} postalCode
      */
-    postCodeValid(postCode) {
-        if (postCode.length < 6) {
+    postalCodeValid(postalCode) {
+        if (postalCode.length < 6) {
             return false;
         }
         let indexCorrect = false;
 
         for (let i = 0; i < 4; i++) {
             for (let num of numbers) {
-                if (postCode.startsWith(num, i)) {
+                if (postalCode.startsWith(num, i)) {
                     indexCorrect = true;
                     break;
                 }
@@ -121,7 +121,7 @@ export default class FormValidator {
         const letters = upperCaseLetters.concat(lowerCaseLetters);
         for (let i = 4; i < 6; i++) {
             for (let letter of letters) {
-                if (postCode.startsWith(letter, i)) {
+                if (postalCode.startsWith(letter, i)) {
                     indexCorrect = true;
                     break;
                 }

@@ -5,8 +5,8 @@ import { logInUser } from './modules/fetch.js';
 import FormValidator from './modules/validate_form.js';
 const formValidator = new FormValidator();
 
-const eMailInput = document.querySelector('#floatingInput');
-const passwordInput = document.querySelector('#floatingPassword');
+const eMailInput = document.querySelector('#emailInput');
+const passwordInput = document.querySelector('#passwordInput');
 const csrfToken = document.querySelector('[name=csrf]');
 const logInBtn = document.querySelector('#logInBtn');
 const warningsDiv = document.querySelector('#warnings');

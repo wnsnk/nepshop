@@ -5,13 +5,13 @@ import { createUser } from './modules/fetch.js';
 const formValidator = new FormValidator();
 
 const csrfToken = document.querySelector('[name=csrf]');
-const eMailInput = document.querySelector('#floatingInput');
-const pass0Input = document.querySelector('#floatingPassword0');
-const pass1Input = document.querySelector('#floatingPassword1');
+const eMailInput = document.querySelector('#emailInput');
+const pass0Input = document.querySelector('#passwordInput0');
+const pass1Input = document.querySelector('#passwordInput1');
 const registerBtn = document.querySelector('#registerBtn');
 const warningsDiv = document.querySelector('#warnings');
 
-const postCodeInput = document.querySelector('#postcode');
+const postalCodeInput = document.querySelector('#postalCode');
 const houseNumberInput = document.querySelector('#houseNumber');
 const fillAddressBtn = document.querySelector('#fillAddress');
 const streetNameInput = document.querySelector('#streetName');
@@ -28,7 +28,7 @@ registerBtn.addEventListener('click', function () {
         !eMailInput.value ||
         !pass0Input.value ||
         !pass1Input.value ||
-        !postCodeInput.value ||
+        !postalCodeInput.value ||
         !houseNumberInput.value ||
         !streetNameInput.value ||
         !cityInput.value
@@ -66,7 +66,7 @@ registerBtn.addEventListener('click', function () {
         createUser(
             eMailInput.value,
             pass0Input.value,
-            postCodeInput.value,
+            postalCodeInput.value,
             houseNumberInput.value,
             streetNameInput.value,
             cityInput.value,
@@ -75,26 +75,26 @@ registerBtn.addEventListener('click', function () {
     }
 });
 
-// postCodeInput.addEventListener('onblur', function () {
+// postalCodeInput.addEventListener('onblur', function () {
 //     console.log('onblur');
-//     formValidator.postCodeValid(postCodeInput.value);
+//     formValidator.postalCodeValid(postalCodeInput.value);
 //     // TODO IMPLEMENT THIS CORRECTLY
 // });
 
 fillAddressBtn.addEventListener('click', function () {
-    streetNameRequest(postCodeInput.value, houseNumberInput.value);
+    streetNameRequest(postalCodeInput.value, houseNumberInput.value);
 });
 
-async function streetNameRequest(postCode, houseNum) {
+async function streetNameRequest(postalCode, houseNum) {
     if (
-        formValidator.postCodeValid(postCodeInput.value) &&
+        formValidator.postalCodeValid(postalCodeInput.value) &&
         houseNumberInput.value
     ) {
         try {
             const response = await fetch('/api/get_address.php', {
                 method: 'GET',
                 headers: {
-                    postcode: postCode,
+                    postalCode: postalCode,
                     houseNumber: houseNum,
                 },
             });

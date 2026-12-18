@@ -28,7 +28,7 @@ if (mysqli_num_rows($query) > 0) {
     echo json_encode([
         'user_id' => $row['id'],
         'email_address' => $row['email_address'],
-        'postcode' => $row['postcode'],
+        'postalCode' => $row['postcode'],
         'house_number' => $row['house_number'],
         'street_name' => $row['street_name'],
         'city' => $row['city'],
