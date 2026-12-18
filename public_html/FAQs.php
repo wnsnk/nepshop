@@ -60,7 +60,7 @@
                     </div>
                     <div class="accordion-item">
                         <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
                                 Kan ik mijn bestelling nog annuleren/wijzigen?
                             </button>
                         </h2>
@@ -79,11 +79,11 @@
                 <div class="accordion" id="accordionDeliver">
                     <div class="accordion-item">
                         <h2 class="accordion-header">
-                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapseOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="true" aria-controls="collapseFive">
                                 Hoe snel wordt mijn bestelling geleverd? Wat is de levertermijn?
                             </button>
                         </h2>
-                        <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#accordionDeliver">
+                        <div id="collapseFive" class="accordion-collapse collapse show" data-bs-parent="#accordionDeliver">
                             <div class="accordion-body">
 
 
@@ -93,11 +93,11 @@
                     </div>
                     <div class="accordion-item">
                         <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapseTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
                                 Er staat dat mijn bestelling is bezorgd, maar ik heb niks ontvangen. Wat nu?
                             </button>
                         </h2>
-                        <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#accordionDeliver">
+                        <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionDeliver">
                             <div class="accordion-body">
                                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. In ac lectus ligula. Nulla laoreet varius dolor eget pharetra. Suspendisse vestibulum, risus non consectetur tincidunt, eros massa dignissim turpis, vitae sollicitudin diam lacus id urna. Morbi pellentesque justo ipsum. Fusce dapibus neque lacinia sodales auctor. Duis consectetur arcu a felis ultrices rhoncus. Aenean malesuada nunc vitae euismod ultrices. Maecenas eu convallis tortor, eu tempor enim. Vestibulum maximus eu ligula ac convallis. Fusce placerat diam dui, non finibus ligula suscipit et. Aenean dolor libero, sagittis eu velit sit amet, hendrerit molestie dolor. Vivamus placerat metus non tempus dictum. Fusce ultricies elit efficitur, dignissim erat nec, auctor massa. Cras varius neque augue, in feugiat nisl sollicitudin eget. Curabitur at ex tristique, vestibulum tellus sit amet, ornare est.
                             </div>
@@ -105,11 +105,11 @@
                     </div>
                     <div class="accordion-item">
                         <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapseThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
                                 Aan welke landen leveren jullie?
                             </button>
                         </h2>
-                        <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#accordionDeliver">
+                        <div id="collapseSeven" class="accordion-collapse collapse" data-bs-parent="#accordionDeliver">
                             <div class="accordion-body">
 
 
