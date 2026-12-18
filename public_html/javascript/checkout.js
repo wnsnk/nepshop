@@ -11,18 +11,11 @@ getUserInfo(userId);
 
 async function getUserInfo(userId) {
     try {
-        const response = await fetch('/api/get_user.php', {
-            method: 'POST',
-            body: JSON.stringify({
-                user_id: userId,
-            }),
-        });
+        const response = await fetch('/api/get_user.php', {});
         if (!response.ok) {
-            console.log();
             throw new Error(`Response status: ${response.status}`);
         }
         const result = await response.json();
-        console.log(result);
         document.querySelector('#email').textContent = result['email_address'];
         document.querySelector('#streetNameWithNum').textContent =
             `${result['street_name']} ${result['house_number']}`;
@@ -113,7 +106,6 @@ function showTotalWithShipping() {
 const checkoutBtn = document.querySelector('#checkoutBtn');
 
 checkoutBtn.addEventListener('click', async function () {
-    console.log('checkout');
     const paymentMethod = document.querySelector(
         'input[name="paymentMethod"]:checked',
     ).value;

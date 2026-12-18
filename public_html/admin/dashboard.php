@@ -1,9 +1,12 @@
 <?php
 
-session_start();
-if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && isset($_SESSION['is_admin']) && $_SESSION['is_admin']) {;
-} else {
-    header('Location: /');
+require_once __DIR__ . '/../../src/start_session.php';
+$connection = require __DIR__ . '/../../src/database.php';
+require_once __DIR__ . '/../../src/is_logged_in.php';
+
+if (!isAdmin($connection, $_SESSION['user_id'])) {
+    http_response_code(403);
+    exit('403 Forbidden');
 } ?>
 
 <!DOCTYPE html>
@@ -13,11 +16,11 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && isset($_SESSION['
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard</title>
-    <?php include('../../src/templates/bootstrap.html') ?>
+    <?php include_once __DIR__ . '/../../src/templates/bootstrap.html'; ?>
 </head>
 
 <body data-bs-theme="dark">
-    <?php include('../../src/templates/header.php') ?>
+    <?php include_once __DIR__ . '/../../src/templates/header.php'; ?>
     <div class="container">
         <h1>Admin Dashboard</h1>
         <div class="row">
@@ -36,7 +39,7 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && isset($_SESSION['
 
 
 
-    <?php include('../../src/templates/footer.html') ?>
+    <?php include_once __DIR__ . '/../../src/templates/footer.html'; ?>
 
 </body>
 

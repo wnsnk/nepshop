@@ -1,12 +1,15 @@
 <?php
 
-session_start();
-$connection = include('../../src/database.php');
-// header('Content-Type: application/json');
+require_once __DIR__ . '/../../src/start_session.php';
+$connection = require __DIR__ . '/../../src/database.php';
+require_once __DIR__ . '/../../src/is_logged_in.php';
 
+if (!isAdmin($connection, $_SESSION['user_id'])) {
+    http_response_code(403);
+    exit('403 Forbidden');
+}
 $productId = $_GET['product'];
 $sql = "SELECT * FROM products WHERE id = '$productId'";
-error_log($sql);
 $result = mysqli_query($connection, $sql);
 if (mysqli_num_rows($result) > 0) {
     $products = [];
@@ -19,7 +22,7 @@ if (mysqli_num_rows($result) > 0) {
     $imgUrl = $product['img_url'];
     $sizes = $product['size_amount'];
     // $sizes = json_decode($sizes, true);
-    error_log($sizes);
+
 
     $price = $product['product_price'];
 } else {
@@ -34,18 +37,19 @@ if (mysqli_num_rows($result) > 0) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $name ?></title>
-    <?php include('../../src/templates/bootstrap.html') ?>
+    <?php include_once __DIR__ . '/../../src/templates/bootstrap.html'; ?>
 </head>
 
 <body data-bs-theme="dark">
-    <?php include('../../src/templates/header.php') ?>
+    <?php include_once __DIR__ . '/../../src/templates/header.php'; ?>
     <div class="container">
         <div id="warnings">
 
         </div>
         <h1>Bewerken van product: <?php echo $productId ?></h1>
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
-            <input type="hidden" name="productId" value="<?php echo $productId ?>">
+            <input type="hidden" name="csrf" value="<?php echo $_SESSION['token']; ?>">
+            <input type="hidden" name="productId" value="<?php echo $productId; ?>">
             <div class="mb-3">
                 <label for="productName" class="form-label">Naam product</label>
                 <input type="text" class="form-control" name="productName" id="productName" maxlength="50" value="<?php echo $name ?>">
@@ -72,12 +76,16 @@ if (mysqli_num_rows($result) > 0) {
         </form>
 
     </div>
-    <?php include('../../src/templates/footer.html') ?>
+    <?php include_once __DIR__ . '/../../src/templates/footer.html'; ?>
 </body>
 
 </html>
 <?php
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if ($_POST['csrf'] !== $_SESSION['token']) {
+        http_response_code(403);
+        exit('403 Forbidden. CSRF token does not match');
+    }
     $productId = $_POST['productId'];
     $name = $_POST['productName'];
     $description = $_POST['description'];

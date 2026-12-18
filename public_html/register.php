@@ -1,4 +1,4 @@
-<?php session_start(); ?>
+<?php require_once __DIR__ . '/../src/start_session.php' ?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,18 +6,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registreer account</title>
-    <?php include('../src/templates/bootstrap.html') ?>
+    <?php include_once __DIR__ . '/../src/templates/bootstrap.html'; ?>
 </head>
 
 <body data-bs-theme="dark">
 
-    <?php include('../src/templates/header.php') ?>
+    <?php include_once __DIR__ . '/../src/templates/header.php'; ?>
 
     <div class="container" id="warnings"></div>
 
     <div class="d-flex align-items-center py-4 ">
         <div class="form-sign-in w-50 m-auto">
-            <div data-np-autofill-form-type="login" data-np-watching="1">
+            <form data-np-autofill-form-type="login" data-np-watching="1">
+                <input type="hidden" name="csrf" value="<?php echo $_SESSION['token']; ?>">
                 <h1 class=>Creëer een account!</h1>
                 <div class="form-floating">
                     <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" data-np-checked="1" data-np-autofill-field-type="username">
@@ -57,10 +58,10 @@
                 </div>
                 <br>
                 <button id="registerBtn" class="btn btn-primary w-100 py-2">Registreer</button>
-            </div>
+            </form>
         </div>
     </div>
-    <?php include('../src/templates/footer.html') ?>
+    <?php include_once __DIR__ . '/../src/templates/footer.html'; ?>
 
     <script type="module" src="javascript/register.js"></script>
 </body>

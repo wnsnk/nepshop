@@ -1,7 +1,11 @@
 <?php
+
+
+require_once __DIR__ . '/../../src/start_session.php';
+
 header('Content-Type: application/json');
 
-$env = parse_ini_file('../../.env');
+$env = parse_ini_file(__DIR__ . '/../../.env');
 $api_key = $env['POSTCODE_APIKEY'];
 
 
@@ -14,7 +18,6 @@ $options = ['http' => ['header' => "Authorization: Bearer $api_key"]];
 $context = stream_context_create($options);
 
 $streetName = file_get_contents("https://postcode.tech/api/v1/postcode?postcode=$postcode&number=$houseNumber", false, $context);
-error_log($streetName);
 $streetName = json_decode($streetName);
 
 if ($streetName) {
