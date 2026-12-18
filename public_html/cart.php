@@ -37,18 +37,19 @@
             <tbody>
             </tbody>
             <tfoot>
-                <th scope="col">Totaal:</th>
-                <th scope="col" id="totalDiffId"></th>
-                <th scope="col"></th>
-                <th scope="col" id="totalAmount"></th>
-                <th scope="col" id="totalPrice"></th>
-                <?php if (isset($_SESSION['logged_in']) && $_SESSION['logged_in']) {
-                    echo '<th scope="col"><a id="checkout" class="btn btn-danger" href="/checkout.php">Afrekenen</a></th>';
-                } else {
-                    echo '<th scope="col"><button id="checkout" class="btn btn-danger" disabled>Afrekenen</button></th>';
-                }
-                ?>
-
+                <tr>
+                    <th scope="col">Totaal:</th>
+                    <th scope="col" id="totalDiffId"></th>
+                    <th scope="col"></th>
+                    <th scope="col" id="totalAmount"></th>
+                    <th scope="col" id="totalPrice"></th>
+                    <?php if (isset($_SESSION['logged_in']) && $_SESSION['logged_in']) {
+                        echo '<th scope="col"><a id="checkout" class="btn btn-danger" href="/checkout.php">Afrekenen</a></th>';
+                    } else {
+                        echo '<th scope="col"><button id="checkout" class="btn btn-danger" disabled>Afrekenen</button></th>';
+                    }
+                    ?>
+                </tr>
             </tfoot>
 
         </table>
