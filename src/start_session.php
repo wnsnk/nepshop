@@ -1,4 +1,5 @@
 <?php
+include __DIR__ . '/security.php';
 
 function startSessionIfNotExists()
 {
@@ -7,3 +8,4 @@ function startSessionIfNotExists()
     }
 }
 startSessionIfNotExists();
+$CSRFToken = createCSRFToken();

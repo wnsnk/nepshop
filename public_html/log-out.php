@@ -2,9 +2,8 @@
 
 include __DIR__ . '/../src/start_session.php';
 
-$_SESSION['logged_in'] = false;
-$_SESSION['is_admin'] = false;
-$_SESSION['user_id'] = false;
+$_SESSION = [];
+session_destroy();
 
 ?>
 <!DOCTYPE html>
