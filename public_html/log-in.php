@@ -18,7 +18,8 @@
 
     <div class="d-flex align-items-center py-4">
         <div class="form-sign-in w-25 m-auto">
-            <div data-np-autofill-form-type="login" data-np-watching="1">
+            <form data-np-autofill-form-type="login" data-np-watching="1">
+                <input type="hidden" name="csrf" value="<?php echo $_SESSION['token']; ?>">
                 <h1 class=>Inloggen!</h1>
                 <div class="form-floating">
                     <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" data-np-checked="1" data-np-autofill-field-type="username">
@@ -31,7 +32,7 @@
 
                 <br>
                 <button id="logInBtn" class="btn btn-primary w-100 py-2">Inloggen</button>
-            </div>
+            </form>
         </div>
     </div>
     <?php include(__DIR__ . '/../src/templates/footer.html') ?>

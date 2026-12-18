@@ -8,6 +8,10 @@ $input = json_decode(file_get_contents('php://input'), true);
 
 
 if ($method == 'POST') {
+    if ($input['csrf'] != $_SESSION['token']) {
+        http_response_code(403);
+        exit('403 Forbidden. CSRF token does not match');
+    }
     $email = $input['email'];
     if (!validatePassword($input['password'], 8, 30)) {
         http_response_code(400);

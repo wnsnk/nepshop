@@ -4,6 +4,7 @@ import FormValidator from './modules/validate_form.js';
 import { createUser } from './modules/fetch.js';
 const formValidator = new FormValidator();
 
+const csrfToken = document.querySelector('[name=csrf]');
 const eMailInput = document.querySelector('#floatingInput');
 const pass0Input = document.querySelector('#floatingPassword0');
 const pass1Input = document.querySelector('#floatingPassword1');
@@ -69,6 +70,7 @@ registerBtn.addEventListener('click', function () {
             houseNumberInput.value,
             streetNameInput.value,
             cityInput.value,
+            csrfToken.value,
         );
     }
 });

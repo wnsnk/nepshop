@@ -48,7 +48,8 @@ if (mysqli_num_rows($result) > 0) {
         </div>
         <h1>Bewerken van product: <?php echo $productId ?></h1>
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
-            <input type="hidden" name="productId" value="<?php echo $productId ?>">
+            <input type="hidden" name="csrf" value="<?php echo $_SESSION['token']; ?>">
+            <input type="hidden" name="productId" value="<?php echo $productId; ?>">
             <div class="mb-3">
                 <label for="productName" class="form-label">Naam product</label>
                 <input type="text" class="form-control" name="productName" id="productName" maxlength="50" value="<?php echo $name ?>">
@@ -81,6 +82,10 @@ if (mysqli_num_rows($result) > 0) {
 </html>
 <?php
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if ($_POST['csrf'] !== $_SESSION['token']) {
+        http_response_code(403);
+        exit('403 Forbidden. CSRF token does not match');
+    }
     $productId = $_POST['productId'];
     $name = $_POST['productName'];
     $description = $_POST['description'];

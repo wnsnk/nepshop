@@ -1,9 +1,7 @@
 <?php
 
-use function PHPSTORM_META\type;
-
-include __DIR__ . '/../../src/start_session.php';
-include __DIR__ . "/../../src/is_logged_in.php";
+include_once __DIR__ . '/../../src/start_session.php';
+include_once __DIR__ . "/../../src/is_logged_in.php";
 
 if (basename(__FILE__) == basename($_SERVER["SCRIPT_FILENAME"])) {
     $connection = include(__DIR__ . '/../src/database.php');
@@ -12,7 +10,10 @@ if (basename(__FILE__) == basename($_SERVER["SCRIPT_FILENAME"])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isAdmin($connection, $_SESSION['user_id'])) {
-
+    if ($_POST['csrf'] !== $_SESSION['token']) {
+        http_response_code(403);
+        exit('403 Forbidden. CSRF token does not match');
+    }
     $name = $_POST['productName'];
     $description = $_POST['description'];
     $imgUrl = $_POST['imgUrl'];
@@ -30,8 +31,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isAdmin($connection, $_SESSION['use
         echo json_encode(['succes' => false]);
         // response status 500?
     }
-} else {
-    http_response_code(403);
-    exit('403 Forbidden');
 }
 mysqli_close($connection);
