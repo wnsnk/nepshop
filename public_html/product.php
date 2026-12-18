@@ -101,7 +101,7 @@ if (mysqli_num_rows($query) > 0) {
 
                     </div>
                     <div class="col cold-md-4 float-right">
-                        <button id="addToCart" class='btn btn-primary'>Voeg toe aan winkelwagen</a>
+                        <button id="addToCart" class='btn btn-primary'>Voeg toe aan winkelwagen</button>
                     </div>
                 </div>
 
