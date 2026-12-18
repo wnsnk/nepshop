@@ -7,6 +7,7 @@ const formValidator = new FormValidator();
 
 const eMailInput = document.querySelector('#floatingInput');
 const passwordInput = document.querySelector('#floatingPassword');
+const csrfToken = document.querySelector('[name=csrf]');
 const logInBtn = document.querySelector('#logInBtn');
 const warningsDiv = document.querySelector('#warnings');
 eMailInput.addEventListener('keydown', function (event) {
@@ -33,6 +34,7 @@ async function logIn() {
         const loginSuccesful = await logInUser(
             eMailInput.value,
             passwordInput.value,
+            csrfToken.value,
         );
         console.log(loginSuccesful);
         if (!loginSuccesful) {

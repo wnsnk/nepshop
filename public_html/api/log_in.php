@@ -1,7 +1,8 @@
 <?php
 
-session_start();
-$connection = include(__DIR__ . '/../../src/database.php');
+
+require_once __DIR__ . '/../../src/start_session.php';
+$connection = require(__DIR__ . '/../../src/database.php');
 header('Content-Type: application/json');
 
 $method = $_SERVER['REQUEST_METHOD'];
@@ -9,6 +10,10 @@ $input = json_decode(file_get_contents('php://input'), true);
 
 
 if ($method == 'POST') {
+    if ($input['csrf'] != $_SESSION['token']) {
+        http_response_code(403);
+        exit('403 Forbidden. CSRF token does not match');
+    }
     $email = $input['email'];
     $password = password_hash($input['password'], PASSWORD_DEFAULT);
 
@@ -23,7 +28,7 @@ if ($method == 'POST') {
         if (password_verify($input['password'], $row['password_'])) {
             session_regenerate_id(true);
             $_SESSION['logged_in'] = true;
-            $_SESSION['user_id'] = $row['user_id_'];
+            $_SESSION['user_id'] = $row['id'];
             if ($row['is_admin']) {
                 $_SESSION['is_admin'] = true;
             }

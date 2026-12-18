@@ -1,8 +1,10 @@
 <?php
 
-session_start();
-$connection = include(__DIR__ . '/../../src/database.php');
-include __DIR__ . "/../../src/is_logged_in.php";
+
+require_once __DIR__ . '/../../src/start_session.php';
+$connection = require(__DIR__ . '/../../src/database.php');
+require_once __DIR__ . "/../../src/is_logged_in.php";
+
 header('Content-Type: application/json');
 
 $method = $_SERVER['REQUEST_METHOD'];
@@ -98,7 +100,7 @@ function updateOrders(mixed $connection, string $status, int $productId, bool $s
 {
     $sql = "UPDATE `orders` 
                     SET `status` = ? 
-                    WHERE `orders`.`order_id` = ?";
+                    WHERE `orders`.`id` = ?";
     $stmt = mysqli_prepare($connection, $sql);
     mysqli_stmt_bind_param($stmt, "si", $status, $productId);
     mysqli_stmt_execute($stmt);

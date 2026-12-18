@@ -1,6 +1,7 @@
 <?php
 
-$connection = include(__DIR__ . '/../../src/database.php');
+require_once __DIR__ . '/../../src/start_session.php';
+$connection = require(__DIR__ . '/../../src/database.php');
 header('Content-Type: application/json');
 
 $method = $_SERVER['REQUEST_METHOD'];
@@ -8,7 +9,16 @@ $input = json_decode(file_get_contents('php://input'), true);
 
 
 if ($method == 'POST') {
+    if ($input['csrf'] != $_SESSION['token']) {
+        http_response_code(403);
+        exit('403 Forbidden. CSRF token does not match');
+    }
     $email = $input['email'];
+    if (!validatePassword($input['password'], 8, 30)) {
+        http_response_code(400);
+        echo json_encode(['succes' => false]);
+        exit(400);
+    }
     $password = password_hash($input['password'], PASSWORD_DEFAULT);
     $postcode = $input['postcode'];
     $houseNumber = $input['house_number'];
@@ -27,6 +37,19 @@ if ($method == 'POST') {
         echo json_encode(['succes' => false]);
         // response status 500?
     }
-
-    mysqli_close($connection);
 }
+
+function validatePassword(string $password, int $min_password_length, int $max_password_length)
+{
+    $uppercase = preg_match('@[A-Z]@', $password);
+    $lowercase = preg_match('@[a-z]@', $password);
+    $number    = preg_match('@[0-9]@', $password);
+    $specialChars = preg_match('@[^\w]@', $password);
+    if (!$uppercase || !$lowercase || !$number || !$specialChars || strlen($password) < $min_password_length || strlen($password) > $max_password_length) {
+        return false;
+    } else {
+        return true;
+    }
+}
+
+mysqli_close($connection);

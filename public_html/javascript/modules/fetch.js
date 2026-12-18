@@ -5,6 +5,7 @@ export async function createUser(
     houseNumber,
     streetName,
     City,
+    csrfToken,
 ) {
     try {
         const response = await fetch('/api/create_user.php', {
@@ -16,6 +17,7 @@ export async function createUser(
                 house_number: houseNumber,
                 street_name: streetName,
                 city: City,
+                csrf: csrfToken,
             }),
         });
         if (!response.ok) {
@@ -30,13 +32,14 @@ export async function createUser(
     }
 }
 
-export async function logInUser(emailAddress, passWord) {
+export async function logInUser(emailAddress, passWord, csrfToken) {
     try {
         const response = await fetch('/api/log_in.php', {
             method: 'POST',
             body: JSON.stringify({
                 email: emailAddress,
                 password: passWord,
+                csrf: csrfToken,
             }),
         });
         if (!response.ok) {

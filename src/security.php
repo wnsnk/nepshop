@@ -1,8 +1,18 @@
 <?php
-$connection = include(__DIR__ . '/database.php');
+$connection = require __DIR__ . '/database.php';
+
 function getRandomString(int $length)
 {
     return bin2hex(random_bytes($length / 2));
+}
+
+function createCSRFToken()
+{
+    if (empty($_SESSION['token'])) {
+        $token = getRandomString(64);
+        $_SESSION['token'] = $token;
+        return $token;
+    }
 }
 
 function permissionsToJSON(
@@ -31,7 +41,7 @@ function permissionsToJSON(
 function createApiKey(mixed $connection, string $permissions, string $userID)
 {
     // CHECK IF USER ID EXISTS
-    $sql = "SELECT * FROM users where user_id_ = ?";
+    $sql = "SELECT * FROM users where id = ?";
     $stmt = mysqli_prepare($connection, $sql);
     mysqli_stmt_bind_param($stmt, 'i', $userID);
     mysqli_stmt_execute($stmt);

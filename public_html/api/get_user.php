@@ -1,7 +1,9 @@
 <?php
-session_start();
-$connection = include(__DIR__ . '/../../src/database.php');
-include __DIR__ . "/../../src/is_logged_in.php";
+
+
+require_once __DIR__ . '/../../src/start_session.php';
+$connection = require(__DIR__ . '/../../src/database.php');
+require_once __DIR__ . "/../../src/is_logged_in.php";
 header('Content-Type: application/json');
 
 $method = $_SERVER['REQUEST_METHOD'];
@@ -15,7 +17,7 @@ if (!isLoggedIn($connection, $_SESSION['user_id'])) {
 }
 $id = $_SESSION['user_id'];
 
-$sql = "SELECT * FROM users WHERE user_id_= ?";
+$sql = "SELECT * FROM users WHERE id = ?";
 $stmt = mysqli_prepare($connection, $sql);
 mysqli_stmt_bind_param($stmt, 'i', $id);
 mysqli_stmt_execute($stmt);
@@ -24,7 +26,7 @@ $query = mysqli_stmt_get_result($stmt);
 if (mysqli_num_rows($query) > 0) {
     $row = mysqli_fetch_assoc($query);
     echo json_encode([
-        'user_id' => $row['user_id_'],
+        'user_id' => $row['id'],
         'email_address' => $row['email_address'],
         'postcode' => $row['postcode'],
         'house_number' => $row['house_number'],
