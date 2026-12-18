@@ -52,7 +52,7 @@ registerBtn.addEventListener('click', function () {
     }
 
     // CHECK IF PASSWORDS MATCH
-    const passwordsMatch = pass0Input.value === pass1Input.value ? true : false;
+    const passwordsMatch = pass0Input.value === pass1Input.value;
 
     if (!passwordsMatch) {
         warning = 'Wachtwoorden zijn niet hetzelfde.';
