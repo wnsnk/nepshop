@@ -20,7 +20,7 @@ async function getUserInfo(userId) {
         document.querySelector('#streetNameWithNum').textContent =
             `${result['street_name']} ${result['house_number']}`;
         document.querySelector('#postalCodeAndCity').textContent =
-            `${result['postcode']}, ${result['city']} `;
+            `${result['postal_code']}, ${result['city']} `;
     } catch (error) {
         console.error(error.message);
     }

@@ -94,7 +94,7 @@ export default class FormValidator {
         }
     }
     /**
-     * Checks if postcode is in 1234XX format
+     * Checks if postal code is in 1234XX format
      *
      * @param {string} postalCode
      */
