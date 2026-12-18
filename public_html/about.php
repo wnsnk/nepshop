@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Over ons</title>
     <?php include_once __DIR__ . '/../src/templates/bootstrap.html'; ?>
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="./css/styles.css">
 </head>
 
 <body data-bs-theme="dark">
