@@ -12,7 +12,6 @@ async function getOrders() {
         }
 
         const results = await response.json();
-        // console.log(results);
         productsEl.innerHTML = '';
         results.reverse();
         for (const result of results) {
@@ -29,7 +28,6 @@ async function getOrders() {
                         const Ulel = document.createElement('ul');
                         OlliEl.appendChild(Ulel);
                         for (const key of Object.keys(item)) {
-                            console.log(key);
                             if (key === 'description') {
                                 continue;
                             }

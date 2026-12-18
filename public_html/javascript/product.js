@@ -54,7 +54,6 @@ async function showAmountForSize(productId) {
         }
 
         const result = await response.json();
-        console.log(result);
         // UPDATE AMOUNTSELECTELEMENT
         const size = getSize();
         const sizeAmountJson = JSON.parse(result['sizeAmount']);
@@ -66,7 +65,6 @@ async function showAmountForSize(productId) {
             option.textContent = i;
             amountSelect.appendChild(option);
         }
-        console.log(available);
     } catch (error) {
         console.error(error.message);
     }
@@ -82,7 +80,6 @@ async function addToCart(productId) {
             }
 
             const result = await response.json();
-            console.log(result);
             // CREATE PRODUCT CLASS
             const product = new Product(
                 result['productId'],

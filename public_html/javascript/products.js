@@ -12,11 +12,9 @@ async function getProducts() {
             method: 'GET',
         });
         if (!response.ok) {
-            console.log();
             throw new Error(`Response status: ${response.status}`);
         }
         const results = await response.json();
-        console.log(results);
         columns = calcColumns();
         showProducts(results, columns, 'sortNewOld');
 
@@ -62,7 +60,6 @@ async function getProducts() {
         window.addEventListener('resize', function () {
             productsDiv.innerHTML = '';
             columns = calcColumns();
-            console.log(columns);
             showProducts(results, columns, 'sortNewOld');
         });
     } catch (error) {
@@ -72,7 +69,6 @@ async function getProducts() {
 getProducts();
 
 function calcColumns() {
-    console.log(window.innerWidth);
     if (window.innerWidth >= 1400) {
         return 4;
     } else if (window.innerWidth > 1000) {

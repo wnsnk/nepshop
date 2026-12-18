@@ -12,7 +12,6 @@ async function getProducts() {
         }
 
         const results = await response.json();
-        console.log(results);
         productsEl.innerHTML = '';
         for (const result of results) {
             const trEl = document.createElement('tr');

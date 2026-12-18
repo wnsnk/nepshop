@@ -8,17 +8,14 @@ import {
 } from './modules/elements.js';
 
 async function getProducts() {
-    console.log('a');
     try {
         const response = await fetch('/api/get_products.php', {
             method: 'GET',
         });
         if (!response.ok) {
-            console.log();
             throw new Error(`Response status: ${response.status}`);
         }
         const results = await response.json();
-        console.log(results);
         const randomItems = getRandomItems(results, 12);
         // TODO FIX ROW COL
         let count = 0;
@@ -32,7 +29,6 @@ async function getProducts() {
                 );
                 if (count === 0) {
                     carouselItemDiv.classList.add('active');
-                    console.log(carouselItemDiv.classList);
                 }
                 rowDiv = createElementWithClass('div', 'row');
                 carouselItemDiv.appendChild(rowDiv);
@@ -47,8 +43,6 @@ async function getProducts() {
                 item['id'],
             );
             card.classList.add('col');
-
-            console.log(card.classList);
             rowDiv.appendChild(card);
 
             if (carouselItemCount >= 4) {

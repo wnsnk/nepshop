@@ -99,11 +99,9 @@ async function streetNameRequest(postalCode, houseNum) {
                 },
             });
             if (!response.ok) {
-                console.log();
                 throw new Error(`Response status: ${response.status}`);
             }
             const result = await response.json();
-            console.log(result);
             if (result['street'] && result['city']) {
                 streetNameInput.value = result['street'];
                 cityInput.value = result['city'];

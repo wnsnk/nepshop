@@ -77,12 +77,9 @@ export default class ShoppingCart {
             });
 
             if (!response.ok) {
-                console.log();
                 throw new Error(`Response status: ${response.status}`);
             }
             const result = await response.json();
-            // console.log(this.items['shoppingCart']);
-            // console.log(result);
             if (!result['succes']) {
                 ((this.items['shoppingCart'] = result['updated_cart']),
                     this.updateLocalStorage());
@@ -105,11 +102,10 @@ export default class ShoppingCart {
                 }),
             });
             if (!response.ok) {
-                console.log();
                 throw new Error(`Response status: ${response.status}`);
             }
             const result = await response.json();
-            console.log(result);
+
             if (result['succes']) {
                 return true;
             } else {

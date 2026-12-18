@@ -36,7 +36,6 @@ async function logIn() {
             passwordInput.value,
             csrfToken.value,
         );
-        console.log(loginSuccesful);
         if (!loginSuccesful) {
             warningsDiv.appendChild(
                 formValidator.createWarningElement(

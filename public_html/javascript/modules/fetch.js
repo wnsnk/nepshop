@@ -21,11 +21,9 @@ export async function createUser(
             }),
         });
         if (!response.ok) {
-            console.log();
             throw new Error(`Response status: ${response.status}`);
         }
         const result = await response.json();
-        console.log(result);
         window.location.href = 'log-in.php';
     } catch (error) {
         console.error(error.message);
@@ -43,11 +41,9 @@ export async function logInUser(emailAddress, passWord, csrfToken) {
             }),
         });
         if (!response.ok) {
-            console.log();
             throw new Error(`Response status: ${response.status}`);
         }
         const result = await response.json();
-        // console.log(result);
         if (result['succes']) {
             document.location.href = '/';
         }
@@ -68,7 +64,6 @@ export async function deleteProduct(id) {
         }
 
         const result = await response.json();
-        console.log(result);
     } catch (error) {
         console.error(error.message);
     }
