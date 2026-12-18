@@ -23,28 +23,29 @@ if (!isAdmin($connection, $_SESSION['user_id'])) {
 
 <body data-bs-theme="dark">
     <?php include_once __DIR__ . '/../../src/templates/header.php'; ?>
-    <div class="container">
-        <h2>Productbeheer</h2>
-        <br>
-        <table class="table">
-            <thead>
-                <tr>
-                    <th scope="col">Order ID</th>
-                    <th scope="col">Klant ID</th>
-                    <th scope="col">Order</th>
-                    <th scope="col">Totaal (zonder Verzendkosten)</th>
-                    <th scope="col">Verzendkosten</th>
-                    <th scope="col">Betaalmethode</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Datum</th>
-                    <th scope="col">Bewerken/Verwijderen</th>
-                </tr>
-            </thead>
-            <tbody id="products"></tbody>
+    <main>
+        <div class="container">
+            <h2>Productbeheer</h2>
+            <br>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">Order ID</th>
+                        <th scope="col">Klant ID</th>
+                        <th scope="col">Order</th>
+                        <th scope="col">Totaal (zonder Verzendkosten)</th>
+                        <th scope="col">Verzendkosten</th>
+                        <th scope="col">Betaalmethode</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Datum</th>
+                        <th scope="col">Bewerken/Verwijderen</th>
+                    </tr>
+                </thead>
+                <tbody id="products"></tbody>
 
-        </table>
-    </div>
-
+            </table>
+        </div>
+    </main>
     <?php include_once __DIR__ . '/../../src/templates/footer.html'; ?>
 </body>
 <script type="module" src="javascript/orders.js"></script>

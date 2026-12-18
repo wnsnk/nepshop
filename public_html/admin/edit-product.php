@@ -46,35 +46,36 @@ if (mysqli_num_rows($result) > 0) {
         <div id="warnings">
 
         </div>
-        <h2>Bewerken van product: <?php echo $productId ?></h2>
-        <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
-            <input type="hidden" name="csrf" value="<?php echo $_SESSION['token']; ?>">
-            <input type="hidden" name="productId" value="<?php echo $productId; ?>">
-            <div class="mb-3">
-                <label for="productName" class="form-label">Naam product</label>
-                <input type="text" class="form-control" name="productName" id="productName" maxlength="50" value="<?php echo $name ?>">
-            </div>
-            <div class="mb-3">
-                <label for="description" class="form-label">Product Beschrijving</label>
-                <textarea class="form-control" name="description" id="description" maxlength="500">
+        <main>
+            <h2>Bewerken van product: <?php echo $productId ?></h2>
+            <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+                <input type="hidden" name="csrf" value="<?php echo $_SESSION['token']; ?>">
+                <input type="hidden" name="productId" value="<?php echo $productId; ?>">
+                <div class="mb-3">
+                    <label for="productName" class="form-label">Naam product</label>
+                    <input type="text" class="form-control" name="productName" id="productName" maxlength="50" value="<?php echo $name ?>">
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Product Beschrijving</label>
+                    <textarea class="form-control" name="description" id="description" maxlength="500">
                     <?php echo $description ?>
                 </textarea>
-            </div>
-            <div class="mb-3">
-                <label for="imgUrl" class="form-label">Foto URL</label>
-                <input type="url" name="imgUrl" class="form-control" id="imgUrl" maxlength="100" value="<?php echo $imgUrl ?>">
-            </div>
-            <div class="mb-3">
-                <label for="price" class="form-label">Prijs</label>
-                <input type="number" step="0.01" name="price" class="form-control" id="price" value="<?php echo $price ?>">
-            </div>
-            <div class="mb-3 col">
-                <label for="sizeAmount" class="form-label">Maten en voorraad (IN JSON)</label>
-                <textarea class="form-control" name="sizeAmount" id="sizeAmount"><?php echo $sizes; ?></textarea>
-            </div>
-            <button type="submit" id="submit" class="btn btn-primary">Opslaan</button>
-        </form>
-
+                </div>
+                <div class="mb-3">
+                    <label for="imgUrl" class="form-label">Foto URL</label>
+                    <input type="url" name="imgUrl" class="form-control" id="imgUrl" maxlength="100" value="<?php echo $imgUrl ?>">
+                </div>
+                <div class="mb-3">
+                    <label for="price" class="form-label">Prijs</label>
+                    <input type="number" step="0.01" name="price" class="form-control" id="price" value="<?php echo $price ?>">
+                </div>
+                <div class="mb-3 col">
+                    <label for="sizeAmount" class="form-label">Maten en voorraad (IN JSON)</label>
+                    <textarea class="form-control" name="sizeAmount" id="sizeAmount"><?php echo $sizes; ?></textarea>
+                </div>
+                <button type="submit" id="submit" class="btn btn-primary">Opslaan</button>
+            </form>
+        </main>
     </div>
     <?php include_once __DIR__ . '/../../src/templates/footer.html'; ?>
 </body>

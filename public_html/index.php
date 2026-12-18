@@ -11,10 +11,12 @@
 
 <body data-bs-theme="dark">
     <?php include_once __DIR__ . '/../src/templates/header.php'; ?>
-    <div class="container" style="width: 70%;">
-        <?php include_once __DIR__ . '/../src/templates/index_main_carousel.html'; ?>
-        <?php include_once __DIR__ . '/../src/templates/item_carousel.html'; ?>
-    </div>
+    <main>
+        <div class="container" style="width: 70%;">
+            <?php include_once __DIR__ . '/../src/templates/index_main_carousel.html'; ?>
+            <?php include_once __DIR__ . '/../src/templates/item_carousel.html'; ?>
+        </div>
+    </main>
 
     <?php include_once __DIR__ . '/../src/templates/footer.html'; ?>
 </body>

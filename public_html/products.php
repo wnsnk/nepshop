@@ -12,11 +12,11 @@
     <?php include_once __DIR__ . '/../src/templates/header.php'; ?>
     <div class="row">
         <?php include_once __DIR__ . '/../src/templates/sidebar.html'; ?>
-        <div class="container-fluid products col">
+        <main>
+            <div class="container-fluid products col">
 
-        </div>
-
-
+            </div>
+        </main>
     </div>
     <?php include_once __DIR__ . '/../src/templates/footer.html'; ?>
 
