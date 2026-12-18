@@ -1,5 +1,3 @@
-'use strict';
-
 export default class Product {
     constructor(id, productName, description, size, amount, price) {
         this.id = Number(id);
