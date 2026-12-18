@@ -1,3 +1,5 @@
+<?php include __DIR__ . '/../src/start_session.php' ?>
+
 <!DOCTYPE html>
 <html lang="en">
 

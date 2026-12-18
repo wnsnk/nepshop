@@ -1,6 +1,6 @@
 <?php
 
-session_start();
+include __DIR__ . '/../src/start_session.php';
 
 $_SESSION['logged_in'] = false;
 $_SESSION['is_admin'] = false;

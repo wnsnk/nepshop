@@ -1,4 +1,5 @@
-<?php session_start();
+<?php
+include __DIR__ . '/../src/start_session.php';
 if (!$_SESSION['logged_in']) {
     header('Location: /log-in.php');
 }

@@ -1,5 +1,5 @@
 <?php
-
+include __DIR__ . '/../../src/start_session.php';
 $connection = include(__DIR__ . '/../../src/database.php');
 header('Content-Type: application/json');
 

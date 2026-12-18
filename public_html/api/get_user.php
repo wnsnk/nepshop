@@ -1,5 +1,6 @@
 <?php
-session_start();
+
+include __DIR__ . '/../../src/start_session.php';
 $connection = include(__DIR__ . '/../../src/database.php');
 include __DIR__ . "/../../src/is_logged_in.php";
 header('Content-Type: application/json');
