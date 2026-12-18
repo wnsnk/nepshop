@@ -10,7 +10,7 @@ if (!isAdmin($connection, $_SESSION['user_id'])) {
 } ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 
 <head>
     <meta charset="UTF-8">
