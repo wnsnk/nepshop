@@ -34,7 +34,7 @@ if (!$_SESSION['logged_in']) {
                     ?>
                     <h4>Adres</h4>
                     <p id="streetNameWithNum">straat 1</p>
-                    <p id="postcodeAndCity">1234AB AMSTERDAM</p>
+                    <p id="postalCodeAndCity">1234AB AMSTERDAM</p>
                 </div>
                 <div id="cart" class="col border rounded">
                     <h3>Winkelwagen</h3>
