@@ -22,7 +22,7 @@
 
 
         </div>
-        <h1>Winkelwagen</h1>
+        <h2>Winkelwagen</h2>
         <table class="table">
             <thead>
                 <tr>

@@ -22,7 +22,7 @@ if (!isAdmin($connection, $_SESSION['user_id'])) {
 <body data-bs-theme="dark">
     <?php include_once __DIR__ . '/../../src/templates/header.php'; ?>
     <div class="container">
-        <h1>Admin Dashboard</h1>
+        <h2>Admin Dashboard</h2>
         <div class="row">
             <div class="col">
                 <a href="/admin/add-product.php" class="btn btn-primary btn-lg">Producten Toevoegen</a>

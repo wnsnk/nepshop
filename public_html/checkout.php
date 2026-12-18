@@ -21,23 +21,23 @@ if (!$_SESSION['logged_in']) {
 
     <div class="container">
         <div class="warnings"></div>
-        <h1>Controleer gegevens</h1>
+        <h2>Controleer gegevens</h2>
         <div class="row">
             <div id="shippingInfo" class="col border rounded">
-                <h2>Adresgegevens</h2>
-                <h3>Emailadres:</h3>
+                <h3>Adresgegevens</h3>
+                <h4>Emailadres:</h4>
                 <p id="email">EMAIL</p>
-                <h3>Klantnummer:</h3>
+                <h4>Klantnummer:</h4>
                 <?php
                 $user_id = $_SESSION['user_id'];
                 echo "<p id='userId'>$user_id</p>";
                 ?>
-                <h3>Adres</h3>
+                <h4>Adres</h4>
                 <p id="streetNameWithNum">straat 1</p>
                 <p id="postcodeAndCity">1234AB AMSTERDAM</p>
             </div>
             <div id="cart" class="col border rounded">
-                <h2>Winkelwagen</h2>
+                <h3>Winkelwagen</h3>
                 <table class="table">
                     <thead>
                         <tr>
@@ -72,7 +72,7 @@ if (!$_SESSION['logged_in']) {
         <br>
         <div class="row">
             <div class="col border rounded">
-                <h2>Selecteer betaalmethode</h2>
+                <h3>Selecteer betaalmethode</h3>
                 <div class="form-check">
                     <input class="form-check-input" type="radio" name="paymentMethod" id="paymentMethod1" value="Mydeal" checked>
                     <label class="form-check-label" for="paymentMethod1">

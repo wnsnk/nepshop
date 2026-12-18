@@ -12,7 +12,7 @@
 <body data-bs-theme="dark">
     <?php include_once __DIR__ . '/../src/templates/header.php'; ?>
     <div class="container">
-        <h1>Veel gestelde vragen!</h1>
+        <h2>Veel gestelde vragen!</h2>
         <br>
         <div class="container">
             <h2>Bestellen</h2>

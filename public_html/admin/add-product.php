@@ -22,7 +22,7 @@ if (!isAdmin($connection, $_SESSION['user_id'])) {
 <body data-bs-theme="dark">
     <?php include_once __DIR__ . '/../../src/templates/header.php'; ?>
     <div class="container">
-        <h1>Nieuw product toevoegen</h1>
+        <h2>Nieuw product toevoegen</h2>
         <br>
 
         <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">

@@ -46,7 +46,7 @@ if (mysqli_num_rows($result) > 0) {
         <div id="warnings">
 
         </div>
-        <h1>Bewerken van product: <?php echo $productId ?></h1>
+        <h2>Bewerken van product: <?php echo $productId ?></h2>
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
             <input type="hidden" name="csrf" value="<?php echo $_SESSION['token']; ?>">
             <input type="hidden" name="productId" value="<?php echo $productId; ?>">

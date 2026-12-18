@@ -24,7 +24,7 @@ if (!isAdmin($connection, $_SESSION['user_id'])) {
 <body data-bs-theme="dark">
     <?php include_once __DIR__ . '/../../src/templates/header.php'; ?>
     <div class="container">
-        <h1>Productbeheer</h1>
+        <h2>Productbeheer</h2>
         <br>
         <table class="table">
             <thead>

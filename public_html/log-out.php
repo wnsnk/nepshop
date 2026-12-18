@@ -19,7 +19,7 @@ session_destroy();
 <body data-bs-theme="dark">
     <?php include_once __DIR__ . '/../src/templates/header.php'; ?>
     <div class="container">
-        <h1>Succesvol uitgelogd</h1>
+        <h2>Succesvol uitgelogd</h2>
         <p>Je wordt zo teruggestuurd...</p>
         <?php header('Location: /')  ?>
     </div>

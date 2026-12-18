@@ -76,9 +76,9 @@ if (mysqli_num_rows($query) > 0) {
                 </div>
                 <?php
                 echo "<div class='card-body'>";
-                echo "<h1 class='card-title' id='productName'> $name </h1>";
-                echo "<h2> €<span id='price'>$price</span> </h2>";
-                echo "<h3>Product ID: <span id='productId'> $productId </span></h3>";
+                echo "<h2 class='card-title' id='productName'> $name </h2>";
+                echo "<h3> €<span id='price'>$price</span> </h3>";
+                echo "<h4>Product ID: <span id='productId'> $productId </span></h4>";
                 echo "<p class='card-text' id='productDescription'> $description </p>";
                 ?>
                 <div class="row">

@@ -19,7 +19,7 @@
         <div class="form-sign-in w-50 m-auto">
             <form data-np-autofill-form-type="login" data-np-watching="1">
                 <input type="hidden" name="csrf" value="<?php echo $_SESSION['token']; ?>">
-                <h1>Creëer een account!</h1>
+                <h2>Creëer een account!</h2>
                 <div class="form-floating">
                     <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" data-np-checked="1" data-np-autofill-field-type="username">
                     <label for="floatingInput">Email adres</label>
@@ -33,7 +33,7 @@
                     <label for="floatingPassword1">Herhaal je Wachtwoord</label>
                 </div>
                 <br>
-                <h2>Adresgegevens</h2>
+                <h3>Adresgegevens</h3>
                 <div class="form-floating">
                     <input type="text" class="form-control" id="postcode" placeholder="Postcode" data-np-checked="1" minlength="6" maxlength="6">
                     <label for="postcode">Postcode</label>
