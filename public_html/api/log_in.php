@@ -25,7 +25,7 @@ if ($method == 'POST') {
 
     if (mysqli_num_rows($query) > 0) {
         $row = mysqli_fetch_assoc($query);
-        if (password_verify($input['password'], $row['password_'])) {
+        if (password_verify($input['password'], $row['password_hash'])) {
             session_regenerate_id(true);
             $_SESSION['logged_in'] = true;
             $_SESSION['user_id'] = $row['id'];

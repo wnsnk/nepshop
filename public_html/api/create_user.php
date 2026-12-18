@@ -25,7 +25,7 @@ if ($method == 'POST') {
     $streetName = $input['street_name'];
     $city = $input['city'];
 
-    $sql = "INSERT INTO users(email_address, password_, postcode, house_number, street_name, city, is_admin) 
+    $sql = "INSERT INTO users(email_address, password_hash, postcode, house_number, street_name, city, is_admin) 
     VALUES (?, ? , ? , ? , ? , ? , 0 )";
     $stmt = mysqli_prepare($connection, $sql);
     mysqli_stmt_bind_param($stmt, 'ssssss', $email, $password, $postalCode, $houseNumber, $streetName, $city);
