@@ -42,7 +42,8 @@ async function getProducts() {
                 item['img_url'],
                 item['id'],
             );
-            card.classList.add('col');
+            card.className = 'col-12 col-md-3';
+            card.querySelector('img').className = 'carousel-card-img';
             rowDiv.appendChild(card);
 
             if (carouselItemCount >= 4) {

@@ -94,8 +94,12 @@ function showProducts(results, columns, sortBy) {
         }
         const cardEl = createElementWithClass('div', 'card col');
         cardEl.style = 'max-width: 300px; margin: 10px';
-        const imgEl = createElementWithClass('img', 'card-img-top');
+        const imgEl = createElementWithClass(
+            'img',
+            'card-img-top products-card-img',
+        );
         imgEl.src = result['img_url'];
+
         cardEl.appendChild(imgEl);
         const cardBodyEl = createElementWithClass('div', 'card-body');
         cardEl.appendChild(cardBodyEl);

@@ -1,9 +1,11 @@
 <?php
 require_once __DIR__ . '/start_session.php';
 
-function isLoggedIn(mixed $connection, int $userID)
+function isLoggedIn(mixed $connection, mixed $userID)
 {
-    if (isset($_SESSION['logged_in']) && $_SESSION['logged_in']) {
+    if (!$userID || gettype($userID) != "integer") {
+        return false;
+    } else if (isset($_SESSION['logged_in']) && $_SESSION['logged_in']) {
         $sql = "SELECT * FROM users WHERE id = ?";
         $stmt = mysqli_prepare($connection, $sql);
         mysqli_stmt_bind_param($stmt, 'i', $userID);
@@ -17,9 +19,11 @@ function isLoggedIn(mixed $connection, int $userID)
     }
     return false;
 }
-function isAdmin(mixed $connection, int $userID)
+function isAdmin(mixed $connection, mixed $userID)
 {
-    if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && isset($_SESSION['is_admin']) && $_SESSION['is_admin']) {
+    if (!$userID || gettype($userID) != "integer") {
+        return false;
+    } else if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && isset($_SESSION['is_admin']) && $_SESSION['is_admin']) {
         $sql = "SELECT * FROM users WHERE id = ?";
         $stmt = mysqli_prepare($connection, $sql);
         mysqli_stmt_bind_param($stmt, 'i', $userID);

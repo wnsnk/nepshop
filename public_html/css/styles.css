@@ -1,14 +1,88 @@
-.fitOnScreen {height: 75vh;}
-
-.whiteText {color: azure;}
-
+/* HEADER */
 .zen-maru-gothic-regular {
   font-family: "Zen Maru Gothic", sans-serif;
   font-weight: 400;
   font-style: normal;
   font-size: larger;
 }
+.header-btn {
+    margin-top: 3px;
+}
 
-.small-margin-left {
-    margin-left: 1%;
+/* INDEX */
+.whiteText {color: azure;}
+
+.carousel-card-img {
+    width: 100%;
+    height: 20vw;
+    object-fit: cover;
+}
+
+/* PRODUCTS */
+.sidebar {
+    height: 100%;
+    width: 15vw;
+    position: fixed;
+    margin-left: 5px;
+    z-index: 1;
+}
+.products {
+    margin-left: 15vw;
+    width: 80%;
+}
+.products-card-img {
+    width: 100%;
+    height: 15vw;
+    object-fit: cover;
+}
+
+/* PRODUCT */
+.product-card {
+    max-width: 50vw;
+    position: relative;
+}
+.product-card #addToCart {
+    margin-top:  5px;
+    width: 100%;
+
+}
+.product-card img {
+    max-height: 50vh;
+    width: auto;
+    object-fit: contain;
+    
+}
+
+/* CHECKOUT */
+.checkout-div {
+    margin: 1%;
+}
+
+/* SM SCREEN */
+@media (max-width: 576px) {
+    .carousel-card-img {
+        height: 70%;
+    }
+    .products-card-img {
+        height: 70%;
+    }
+    .product-card {
+        max-width: 90vw;
+    }
+}
+/* LG SCREEN */
+@media (max-width: 992px) {
+        .sidebar {
+        height: auto;
+        width: 80vw;
+        margin-left: 10vw;
+        margin-right: 10vw;
+        position: relative;
+        justify-content: center;
+    }
+    .products {
+        width: 100%;
+        margin: auto;
+        justify-content: center;
+    }
 }
