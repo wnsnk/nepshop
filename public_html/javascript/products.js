@@ -96,7 +96,7 @@ function showProducts(results, columns, sortBy) {
         cardEl.style = 'max-width: 300px; margin: 10px';
         const imgEl = createElementWithClass(
             'img',
-            'card-img-top product-card-img',
+            'card-img-top products-card-img',
         );
         imgEl.src = result['img_url'];
 
