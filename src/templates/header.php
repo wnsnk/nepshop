@@ -4,9 +4,6 @@ require_once __DIR__ . '/../is_logged_in.php';
 $connection = require __DIR__ . '/../database.php';
 ?>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
 
 <header
