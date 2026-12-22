@@ -12,3 +12,9 @@
 .small-margin-left {
     margin-left: 1%;
 }
+
+.product-card-img {
+    width: 100%;
+    height: 15vw;
+    object-fit: cover;
+}
