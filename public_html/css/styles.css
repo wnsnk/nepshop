@@ -8,6 +8,10 @@
   font-style: normal;
   font-size: larger;
 }
+
+.header-btn {
+    margin-top: 3px;
+}
 .sidebar {
     height: 100%;
     width: 15vw;
