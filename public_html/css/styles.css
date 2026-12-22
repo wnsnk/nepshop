@@ -13,6 +13,17 @@
     margin-left: 1%;
 }
 
+.sidebar {
+    height: 100%;
+    width: 15vw;
+    position: fixed;
+    margin-left: 5px;
+    z-index: 1;
+}
+.products {
+    margin-left: 15vw;
+    width: 80%;
+}
 .product-card-img {
     width: 100%;
     height: 15vw;
@@ -31,5 +42,20 @@
     .product-card-img {
         height: 70%;
     }
-    
+   
+}
+@media (max-width: 992px) {
+        .sidebar {
+        height: auto;
+        width: 80vw;
+        margin-left: 10vw;
+        margin-right: 10vw;
+        position: relative;
+        justify-content: center;
+    }
+    .products {
+        width: 100%;
+        margin: auto;
+        justify-content: center;
+    }
 }

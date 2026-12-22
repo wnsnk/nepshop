@@ -10,13 +10,12 @@
 
 <body data-bs-theme="dark">
     <?php include_once __DIR__ . '/../src/templates/header.php'; ?>
-    <div class="row">
-        <?php include_once __DIR__ . '/../src/templates/sidebar.html'; ?>
-        <main>
-            <div class="container-fluid products col">
+    <?php include_once __DIR__ . '/../src/templates/sidebar.html'; ?>
+    <main>
+        <div class="container-fluid products">
 
-            </div>
-        </main>
+        </div>
+    </main>
     </div>
     <?php include_once __DIR__ . '/../src/templates/footer.html'; ?>
 
